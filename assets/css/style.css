@@ -1,0 +1,1409 @@
+/* ==========================================================================
+   Brown Rice UK - Premium Thai Restaurant
+   Main Stylesheet - Thai-inspired warm, elegant design
+   Mobile-first, responsive, production-ready
+
+   DESIGN TOKENS: Edit :root variables for colors, spacing, typography
+   IMAGE PATHS: All image URLs in HTML; drop files into assets/images/
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties (Design Tokens)
+   Refined palette: deep forest green, warm cream, soft gold
+   -------------------------------------------------------------------------- */
+:root {
+  /* Primary palette */
+  --color-dark-green: #16332d;
+  --color-dark-green-hover: #1e423a;
+  --color-dark-green-soft: rgba(22, 51, 45, 0.96);
+  --color-warm-beige: #f4ede6;
+  --color-beige-light: #fcf9f6;
+  --color-beige-dark: #e5dcd2;
+  --color-cream: #faf7f3;
+  --color-gold: #b8952e;
+  --color-gold-light: #d4b04a;
+  --color-gold-dark: #9a7a24;
+  --color-gold-muted: rgba(184, 149, 46, 0.15);
+  
+  /* Text - stronger hierarchy */
+  --color-text-dark: #252220;
+  --color-text-muted: #5a5550;
+  --color-text-light: #ffffff;
+  
+  /* Spacing - mobile-first scale */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 2.5rem;
+  --spacing-xxl: 4rem;
+  --spacing-xxxl: 6rem;
+  
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Effects */
+  --shadow-sm: 0 2px 12px rgba(22, 51, 45, 0.06);
+  --shadow-md: 0 6px 24px rgba(22, 51, 45, 0.1);
+  --shadow-lg: 0 12px 40px rgba(22, 51, 45, 0.14);
+  --shadow-card-hover: 0 16px 48px rgba(22, 51, 45, 0.18);
+  /* Softer shadows for menu cards - premium, not heavy */
+  --shadow-menu-card: 0 4px 20px rgba(22, 51, 45, 0.07);
+  --shadow-menu-card-hover: 0 12px 36px rgba(22, 51, 45, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: 0.25s ease;
+  --transition-slow: 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* --------------------------------------------------------------------------
+   Base & Reset - Mobile first
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Skip link - for keyboard/screen reader users */
+.skip-link {
+  position: absolute;
+  top: -3rem;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.5rem 1rem;
+  background: var(--color-dark-green);
+  color: var(--color-text-light);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text-dark);
+  background-color: var(--color-beige-light);
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Typography - Refined scale
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-text-dark);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.75rem); letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.625rem, 4vw, 2.75rem); }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.5rem); }
+
+.text-gold { color: var(--color-gold); }
+.text-dark-green { color: var(--color-dark-green); }
+
+/* Accessibility - focus states */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.contact-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-links a:hover {
+  color: var(--color-gold);
+}
+
+/* Legal content - links in privacy/terms */
+.legal-content a {
+  color: var(--color-dark-green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-content a:hover {
+  color: var(--color-gold);
+}
+
+/* --------------------------------------------------------------------------
+   Scroll Animation - Smooth fade-up (JS adds .animate-in)
+   Timing: 0.55s for elegant feel
+   -------------------------------------------------------------------------- */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s var(--transition-slow),
+              transform 0.55s var(--transition-slow);
+}
+
+[data-animate].animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-animate="fade-in"] {
+  transform: none;
+}
+
+[data-animate-delay="1"] { transition-delay: 0.08s; }
+[data-animate-delay="2"] { transition-delay: 0.16s; }
+[data-animate-delay="3"] { transition-delay: 0.24s; }
+[data-animate-delay="4"] { transition-delay: 0.32s; }
+[data-animate-delay="5"] { transition-delay: 0.4s; }
+[data-animate-delay="6"] { transition-delay: 0.48s; }
+
+/* Staggered children - parent has data-animate-stagger */
+[data-animate-stagger] > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s var(--transition-slow),
+              transform 0.5s var(--transition-slow);
+}
+
+[data-animate-stagger].animate-in > *:nth-child(1) { transition-delay: 0.04s; }
+[data-animate-stagger].animate-in > *:nth-child(2) { transition-delay: 0.1s; }
+[data-animate-stagger].animate-in > *:nth-child(3) { transition-delay: 0.16s; }
+[data-animate-stagger].animate-in > *:nth-child(4) { transition-delay: 0.22s; }
+[data-animate-stagger].animate-in > *:nth-child(5) { transition-delay: 0.28s; }
+[data-animate-stagger].animate-in > *:nth-child(6) { transition-delay: 0.34s; }
+
+[data-animate-stagger].animate-in > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Navbar - Sticky, transparent at top, solid on scroll
+   Mobile: full-width collapse, touch-friendly
+   -------------------------------------------------------------------------- */
+.navbar-brownrice {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  padding: 0.75rem 0;
+  transition: background-color var(--transition), box-shadow var(--transition), padding var(--transition);
+}
+
+.navbar-brownrice.transparent {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.navbar-brownrice.scrolled {
+  background-color: rgba(252, 249, 246, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+}
+
+.navbar-brownrice .navbar-brand {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-text-light) !important;
+  transition: color var(--transition);
+}
+
+.navbar-brownrice.scrolled .navbar-brand {
+  color: var(--color-dark-green) !important;
+}
+
+.navbar-brownrice .nav-link {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--color-text-light) !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.navbar-brownrice.scrolled .nav-link {
+  color: var(--color-text-dark) !important;
+}
+
+.navbar-brownrice .nav-link:hover,
+.navbar-brownrice .nav-link:focus {
+  color: var(--color-gold) !important;
+}
+
+.navbar-brownrice .nav-link.active {
+  color: var(--color-gold) !important;
+}
+
+.navbar-brownrice .navbar-toggler {
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.navbar-brownrice.scrolled .navbar-toggler {
+  border-color: var(--color-dark-green);
+}
+
+.navbar-brownrice .navbar-toggler:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brownrice.scrolled .navbar-toggler:hover {
+  background-color: var(--color-gold-muted);
+}
+
+.navbar-brownrice .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(184, 149, 46, 0.3);
+}
+
+.navbar-brownrice .navbar-toggler-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-brownrice.scrolled .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(22,51,45,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Mobile nav collapse - full width, clean spacing */
+@media (max-width: 991.98px) {
+  .navbar-brownrice .navbar-collapse {
+    margin-top: 1rem;
+    padding: 1rem 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-md);
+  }
+  
+  .navbar-brownrice.scrolled .navbar-collapse {
+    background: rgba(22, 51, 45, 0.04);
+  }
+  
+  .navbar-brownrice .nav-link {
+    padding: 0.75rem 1rem !important;
+    border-radius: var(--radius-sm);
+  }
+  
+  .navbar-brownrice .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+  
+  .navbar-brownrice.scrolled .nav-link:hover {
+    background-color: var(--color-gold-muted);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Buttons - Premium feel, smooth hover
+   -------------------------------------------------------------------------- */
+.btn-brownrice,
+.btn-gold,
+.btn-outline-light {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-md);
+  transition: all var(--transition);
+}
+
+.btn-brownrice {
+  background-color: var(--color-dark-green);
+  color: var(--color-text-light);
+  border: none;
+  padding: 0.875rem 1.75rem;
+}
+
+.btn-brownrice:hover {
+  background-color: var(--color-dark-green-hover);
+  color: var(--color-text-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-brownrice:active {
+  transform: translateY(0);
+}
+
+.btn-gold {
+  background-color: var(--color-gold);
+  color: var(--color-text-dark);
+  border: none;
+  padding: 0.875rem 1.75rem;
+}
+
+.btn-gold:hover {
+  background-color: var(--color-gold-dark);
+  color: var(--color-text-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(184, 149, 46, 0.35);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-outline-light {
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  color: var(--color-text-light);
+  background: transparent;
+}
+
+.btn-outline-light:hover {
+  background: var(--color-text-light);
+  color: var(--color-dark-green);
+  border-color: var(--color-text-light);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   Section Spacing & Dividers - Consistent rhythm
+   -------------------------------------------------------------------------- */
+.section-padding {
+  padding: var(--spacing-xxl) 0;
+}
+
+.section-padding-lg {
+  padding: var(--spacing-xxxl) 0;
+}
+
+.section-title {
+  margin-bottom: var(--spacing-lg);
+}
+
+.section-title .subtitle {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+/* Section divider - subtle decorative line between sections */
+.section-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-gold), transparent);
+  margin: 0 auto var(--spacing-lg);
+  border-radius: 2px;
+  opacity: 0.8;
+}
+
+.section-divider-left {
+  margin-left: 0;
+  margin-right: auto;
+  margin-bottom: var(--spacing-md);
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section - Strong overlay for readability
+   -------------------------------------------------------------------------- */
+.hero-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: 
+    linear-gradient(180deg, 
+      rgba(22, 51, 45, 0.75) 0%, 
+      rgba(22, 51, 45, 0.88) 40%,
+      rgba(22, 51, 45, 0.95) 100%
+    ),
+    url('../images/hero/hero-main.jpg') center/cover no-repeat;
+  color: var(--color-text-light);
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+}
+
+.hero-section h1 {
+  color: var(--color-text-light);
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.2);
+}
+
+.hero-section .lead {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto 2rem;
+  opacity: 0.95;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.15);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.hero-cta .btn {
+  min-width: 160px;
+}
+
+/* Hero load animation - elegant staggered reveal */
+.hero-section h1 {
+  animation: heroReveal 0.7s var(--transition-slow) 0.08s forwards;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.hero-section .lead {
+  animation: heroReveal 0.7s var(--transition-slow) 0.2s forwards;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.hero-section .hero-cta {
+  animation: heroReveal 0.7s var(--transition-slow) 0.32s forwards;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+@keyframes heroReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section h1,
+  .hero-section .lead,
+  .hero-section .hero-cta {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   About Section
+   -------------------------------------------------------------------------- */
+.about-section {
+  background-color: var(--color-beige-light);
+  position: relative;
+}
+
+.about-image.img-fallback img {
+  background-color: var(--color-beige-dark);
+}
+
+.about-image {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.about-image:hover img {
+  transform: scale(1.02);
+}
+
+/* --------------------------------------------------------------------------
+   Cards - Signature dishes, refined design
+   -------------------------------------------------------------------------- */
+.card-brownrice {
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card-brownrice:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-brownrice .card-img-top {
+  height: 200px;
+  object-fit: cover;
+  background-color: var(--color-beige-dark);
+  transition: transform 0.5s ease;
+}
+
+.card-brownrice:hover .card-img-top {
+  transform: scale(1.03);
+}
+
+.card-brownrice .card-body {
+  padding: 1.5rem;
+}
+
+.card-brownrice .card-title {
+  font-family: var(--font-heading);
+  color: var(--color-dark-green);
+  font-size: 1.25rem;
+  transition: color var(--transition-fast);
+}
+
+.card-brownrice:hover .card-title {
+  color: var(--color-gold-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Pricing Cards
+   -------------------------------------------------------------------------- */
+.pricing-card {
+  background: var(--color-text-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  transition: all var(--transition);
+  border: 1px solid rgba(22, 51, 45, 0.06);
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-gold-muted);
+}
+
+.pricing-card .price {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Location Cards
+   -------------------------------------------------------------------------- */
+.location-card {
+  background: var(--color-text-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+  border: 1px solid rgba(22, 51, 45, 0.06);
+}
+
+.location-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.location-card img {
+  height: 180px;
+  object-fit: cover;
+  background-color: var(--color-beige-dark);
+  transition: transform 0.5s ease;
+}
+
+.location-card:hover img {
+  transform: scale(1.03);
+}
+
+.location-card .card-body {
+  padding: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Testimonials - Premium styling with quote accent
+   -------------------------------------------------------------------------- */
+.testimonial-card {
+  background: var(--color-text-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2rem 2rem 2.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+  border: 1px solid rgba(22, 51, 45, 0.06);
+  position: relative;
+}
+
+.testimonial-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--color-gold), var(--color-gold-dark));
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.testimonial-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.testimonial-card .quote-icon {
+  color: var(--color-gold);
+  font-size: 1.5rem;
+  opacity: 0.4;
+}
+
+.testimonial-card .stars {
+  color: var(--color-gold);
+  letter-spacing: 0.2em;
+  font-size: 0.85rem;
+}
+
+.testimonial-card p:nth-of-type(1) {
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   Gallery
+   -------------------------------------------------------------------------- */
+.gallery-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 4/3;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: var(--color-beige-dark);
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(22, 51, 45, 0.35), transparent 50%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Footer - Elegant layout with refined spacing
+   -------------------------------------------------------------------------- */
+.footer-brownrice {
+  background: linear-gradient(180deg, var(--color-dark-green) 0%, #0d1f1b 100%);
+  color: var(--color-warm-beige);
+  padding: var(--spacing-xxxl) 0 var(--spacing-lg);
+  position: relative;
+}
+
+.footer-brownrice::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 149, 46, 0.3), transparent);
+  opacity: 0.5;
+}
+
+.footer-brownrice h5 {
+  font-family: var(--font-heading);
+  color: var(--color-text-light);
+  margin-bottom: 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.footer-brownrice > .container > .row {
+  padding-bottom: var(--spacing-lg);
+}
+
+.footer-brownrice a {
+  color: var(--color-warm-beige);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-brownrice a:hover {
+  color: var(--color-gold-light);
+}
+
+.footer-brownrice ul li {
+  margin-bottom: 0.625rem;
+}
+
+.footer-brownrice .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 0;
+  padding-top: var(--spacing-lg);
+}
+
+.footer-brownrice .footer-bottom a {
+  opacity: 0.9;
+}
+
+.footer-brownrice .me-3 {
+  display: inline-block;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.footer-brownrice .me-3:hover {
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   Page Headers (inner pages)
+   IMAGE: Replace hero-bg.jpg in assets/images/hero/ for your banner
+   -------------------------------------------------------------------------- */
+.page-header {
+  background: 
+    linear-gradient(180deg, 
+      rgba(22, 51, 45, 0.9) 0%, 
+      rgba(22, 51, 45, 0.95) 100%
+    ),
+    url('../images/hero/hero-main.jpg') center/cover no-repeat;
+  padding: 8rem 1rem 4rem;
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+.page-header h1 {
+  color: var(--color-text-light);
+}
+
+/* --------------------------------------------------------------------------
+   Menu Page - Specific styles
+   -------------------------------------------------------------------------- */
+
+/* Buffet pricing banner */
+.menu-pricing .price {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-dark-green);
+}
+
+/* Menu intro text */
+.menu-intro {
+  padding-top: 0;
+}
+
+.menu-intro-text {
+  font-size: 1.1rem;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Category filter buttons */
+.btn-filter {
+  padding: 0.5rem 1.25rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border: 2px solid var(--color-beige-dark);
+  background: var(--color-text-light);
+  color: var(--color-text-dark);
+  border-radius: var(--radius-md);
+  transition: all var(--transition);
+}
+
+.btn-filter:hover {
+  border-color: var(--color-gold);
+  color: var(--color-dark-green);
+}
+
+.btn-filter.active {
+  background: var(--color-dark-green);
+  border-color: var(--color-dark-green);
+  color: var(--color-text-light);
+}
+
+/* Menu category section - generous spacing between sections */
+.menu-category {
+  margin-bottom: var(--spacing-xxxl);
+}
+
+.menu-category:last-of-type {
+  margin-bottom: 0;
+}
+
+.menu-category-title {
+  margin-bottom: 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Menu cards - premium restaurant style:
+   Image (4/3) | Title | Description | Spice badge (if any) | View Ingredients
+   Ingredients hidden by default, expand as styled chips. Lightweight animations.
+   -------------------------------------------------------------------------- */
+/* Equal height: column is flex so card fills row height */
+.menu-items [data-category] {
+  display: flex;
+}
+
+.menu-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-menu-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card .card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.5rem;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-menu-card-hover);
+}
+
+/* Consistent 4/3 image ratio, responsive, object-fit cover */
+.menu-card .menu-card-img {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  flex-shrink: 0;
+  background-color: var(--color-beige-dark);
+}
+
+/* Hide broken image and alt text; keep area height */
+.menu-card .menu-card-img img.img-broken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Placeholder when image is missing – premium look, same height */
+.menu-card-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-beige-dark);
+  color: rgba(0, 0, 0, 0.2);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.menu-card-placeholder::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 48px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 50%;
+}
+
+/* Subtle image hover zoom for premium feel */
+.menu-card .menu-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: var(--color-beige-dark);
+  transition: transform 0.4s ease;
+}
+
+.menu-card:hover .menu-card-img img:not(.img-broken) {
+  transform: scale(1.05);
+}
+
+/* Card body: generous spacing, description prominent */
+
+.menu-card .card-title {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+
+/* Level 1: short description always visible, slightly lighter for hierarchy */
+.menu-card .card-text {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* Spice level badges - styled text, no emoji; premium look */
+.spice-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.spice-mild {
+  background: rgba(184, 149, 46, 0.12);
+  color: var(--color-gold-dark);
+  border: 1px solid rgba(184, 149, 46, 0.25);
+}
+
+.spice-spicy {
+  background: rgba(166, 94, 76, 0.14);
+  color: #8b5a50;
+  border: 1px solid rgba(166, 94, 76, 0.22);
+}
+
+.spice-extra-spicy {
+  background: rgba(140, 65, 55, 0.18);
+  color: #6d3a32;
+  border: 1px solid rgba(140, 65, 55, 0.3);
+}
+
+/* View ingredients - understated, elegant toggle */
+.btn-ingredients {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(22, 51, 45, 0.12);
+  color: var(--color-text-muted);
+  background: transparent;
+  border-radius: var(--radius-md);
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+  align-self: flex-start;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+}
+
+.btn-ingredients:hover {
+  border-color: rgba(22, 51, 45, 0.2);
+  color: var(--color-text-dark);
+  background: rgba(22, 51, 45, 0.02);
+}
+
+.btn-ingredients-icon {
+  font-size: 0.6rem;
+  transition: transform 0.3s ease;
+  color: var(--color-text-muted);
+  opacity: 0.8;
+}
+
+.btn-ingredients[aria-expanded="true"] .btn-ingredients-icon {
+  transform: rotate(180deg);
+}
+
+/* Ingredients section: more space above, subtle divider, then title + chips */
+.menu-card .collapse .ingredients-list {
+  padding-top: 1.5rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  min-width: 0;
+  transition: opacity 0.2s ease;
+}
+
+.menu-card .ingredients-list .ingredients-heading,
+.menu-card .ingredients-list .fw-semibold {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-dark);
+  margin-bottom: 0.65rem;
+  display: block;
+}
+
+/* Ingredient tags: pill-shaped chips (one span per ingredient) */
+.ingredient-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ingredient-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: #f6f1e8;
+  border: 1px solid #e7dece;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: #4a4a4a;
+  white-space: nowrap;
+}
+
+.ingredients h4 {
+  margin-bottom: 12px;
+}
+
+.ingredients-list {
+  font-size: 0.75rem;
+}
+
+/* Menu category reveal on scroll */
+.menu-category-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.menu-category-reveal.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth expand when "View ingredients" is clicked */
+.menu-card .collapse {
+  overflow: hidden;
+}
+
+.menu-card .collapse.show .ingredients-list,
+.menu-card .collapse.collapsing .ingredients-list {
+  animation: ingredientsReveal 0.28s ease;
+}
+
+@keyframes ingredientsReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Mobile: single column, comfortable spacing, readable text */
+@media (max-width: 575.98px) {
+  .menu-items .row {
+    --bs-gutter-y: 1.75rem;
+  }
+  .menu-items .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .menu-card .card-body {
+    padding: 1.25rem 1.25rem;
+    min-width: 0;
+  }
+  .menu-card .card-title {
+    font-size: 1.0625rem;
+  }
+  .menu-card .card-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .menu-category-title {
+    margin-bottom: 1.5rem;
+  }
+  .menu-category {
+    margin-bottom: 2.5rem;
+  }
+  .btn-ingredients {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.8125rem;
+    min-height: 2.75rem;
+  }
+  .ingredient-tags {
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .ingredient-chip {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+  }
+  .menu-card .collapse .ingredients-list {
+    min-width: 0;
+  }
+}
+
+@media (min-width: 576px) {
+  .menu-items .row {
+    --bs-gutter-y: 2rem;
+  }
+}
+
+.menu-price {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Allergy info card */
+.allergy-card {
+  border: 1px solid rgba(22, 51, 45, 0.08);
+}
+
+.allergy-icon {
+  line-height: 1;
+}
+
+/* Menu CTA strip */
+.menu-cta,
+.cta-strip {
+  padding: var(--spacing-xl) 0;
+}
+
+.menu-cta .btn-outline-light,
+.cta-strip .btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.menu-cta .btn-outline-light:hover,
+.cta-strip .btn-outline-light:hover {
+  background: var(--color-text-light);
+  color: var(--color-dark-green);
+}
+
+/* --------------------------------------------------------------------------
+   Image containers - card-img-wrap for consistent aspect ratio
+   IMAGE PATHS: hero/hero-main.jpg, menu/*.jpg, locations/*.jpg, gallery/*.jpg
+   Replace paths in HTML; drop photos into assets/images/
+   Graceful fallback: background shows when image is missing
+   -------------------------------------------------------------------------- */
+.card-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-beige-dark);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.card-brownrice:hover .card-img-wrap img,
+.location-card:hover .card-img-wrap img {
+  transform: scale(1.03);
+}
+
+.img-fallback {
+  background-color: var(--color-beige-dark);
+}
+
+.img-fallback img {
+  background-color: var(--color-beige-dark);
+}
+
+/* Hide broken image icon, show background instead */
+.img-fallback img[src=""],
+.img-fallback img:not([src]) {
+  min-height: 150px;
+}
+
+/* --------------------------------------------------------------------------
+   Image styling - Global rules for consistent display
+   -------------------------------------------------------------------------- */
+.menu-card .menu-card-img img,
+.card-brownrice .card-img-top,
+.location-card img {
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   CTA Strip - Polished call-to-action sections
+   -------------------------------------------------------------------------- */
+.cta-strip {
+  background: linear-gradient(135deg, var(--color-dark-green) 0%, #0f2520 100%);
+  padding: var(--spacing-xl) 0;
+  position: relative;
+}
+
+.cta-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.cta-strip .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Background variants - subtle texture for alternating sections
+   -------------------------------------------------------------------------- */
+.bg-beige {
+  background-color: var(--color-warm-beige);
+  position: relative;
+}
+
+.bg-beige::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(184, 149, 46, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-beige > * {
+  position: relative;
+  z-index: 1;
+}
+
+.bg-dark-green { background-color: var(--color-dark-green); }
+
+/* --------------------------------------------------------------------------
+   Responsive - Mobile first, then scale up
+   -------------------------------------------------------------------------- */
+
+/* 320px - Extra small phones */
+@media (min-width: 320px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .hero-section {
+    padding: 2.5rem 1rem 3rem;
+  }
+  
+  .hero-cta .btn {
+    width: 100%;
+    min-width: unset;
+  }
+  
+  .menu-filter-btns .btn-filter {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.85rem;
+  }
+  
+}
+
+/* 576px - Small phones / large phones */
+@media (min-width: 576px) {
+  .hero-cta {
+    flex-direction: row;
+  }
+  
+  .hero-cta .btn {
+    width: auto;
+    min-width: 160px;
+  }
+  
+}
+
+/* 768px - Tablets */
+@media (min-width: 768px) {
+  :root {
+    --spacing-xxl: 4.5rem;
+    --spacing-xxxl: 6rem;
+  }
+  
+  .section-padding {
+    padding: var(--spacing-xxl) 0;
+  }
+  
+  .page-header {
+    padding: 9rem 1rem 5rem;
+  }
+  
+  .card-brownrice .card-img-top {
+    height: 220px;
+  }
+  
+  .location-card img {
+    height: 200px;
+  }
+}
+
+/* 992px - Laptops */
+@media (min-width: 992px) {
+  :root {
+    --spacing-xxl: 5rem;
+    --spacing-xxxl: 7rem;
+  }
+  
+  .section-padding {
+    padding: var(--spacing-xxl) 0;
+  }
+  
+  .navbar-brownrice {
+    padding: 1rem 0;
+  }
+  
+  .hero-section .lead {
+    margin-bottom: 2.5rem;
+  }
+}
+
+/* 1200px+ - Large desktop */
+@media (min-width: 1200px) {
+  :root {
+    --spacing-xxl: 5.5rem;
+    --spacing-xxxl: 8rem;
+  }
+  
+  .section-padding {
+    padding: var(--spacing-xxl) 0;
+  }
+  
+  .section-padding-lg {
+    padding: var(--spacing-xxxl) 0;
+  }
+  
+  .container {
+    max-width: 1140px;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  [data-animate] {
+    opacity: 1;
+    transform: none;
+  }
+}
