@@ -179,50 +179,62 @@
       </div>
     </section>
 
-    <!-- LOCATIONS: Replace images in assets/images/locations/ -->
+    <!-- LOCATIONS: Real branch details (no scroll animation so section always visible) -->
     <section id="locations" class="section-padding bg-beige">
       <div class="container">
-        <div class="text-center mb-5" data-animate>
+        <div class="text-center mb-5">
           <span class="subtitle text-gold d-block">Locations</span>
           <div class="section-divider"></div>
           <h2>Our Locations</h2>
         </div>
-        <div class="row g-4" data-animate-stagger>
-          <div class="col-md-6 col-lg-4">
-            <div class="card location-card h-100">
-              <!-- IMAGE: Replace with assets/images/locations/notting-hill.jpg -->
+        <div class="row g-4 locations-row">
+          <div class="col-md-6 col-lg-4 d-flex">
+            <article class="card location-card w-100">
               <div class="card-img-wrap img-fallback">
                 <img src="assets/images/locations/notting-hill.jpg" alt="Brown Rice Notting Hill" loading="lazy">
               </div>
-              <div class="card-body">
-                <h3 class="h5 card-title text-dark-green">Notting Hill</h3>
-                <p class="card-text text-muted small">Visit Brown Rice in Notting Hill for fresh Thai dishes in a convenient local spot.</p>
+              <div class="card-body d-flex flex-column">
+                <h3 class="location-card-title">Notting Hill</h3>
+                <p class="location-card-desc">Right in the centre of Portobello Market.</p>
+                <p class="location-address">
+                  <i class="fas fa-map-marker-alt location-pin" aria-hidden="true"></i>
+                  209 Portobello Road, W11 1LU
+                </p>
+                <a href="contact.html#map-heading" class="btn btn-location-map mt-auto">View on Map</a>
               </div>
-            </div>
+            </article>
           </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="card location-card h-100">
-              <!-- IMAGE: Replace with assets/images/locations/hammersmith.jpg -->
+          <div class="col-md-6 col-lg-4 d-flex">
+            <article class="card location-card w-100">
               <div class="card-img-wrap img-fallback">
                 <img src="assets/images/locations/hammersmith.jpg" alt="Brown Rice Hammersmith" loading="lazy">
               </div>
-              <div class="card-body">
-                <h3 class="h5 card-title text-dark-green">Hammersmith</h3>
-                <p class="card-text text-muted small">Enjoy our popular Thai menu in Hammersmith with dine-in and takeaway options.</p>
+              <div class="card-body d-flex flex-column">
+                <h3 class="location-card-title">Hammersmith</h3>
+                <p class="location-card-desc">Three minutes walk from Hammersmith station.</p>
+                <p class="location-address">
+                  <i class="fas fa-map-marker-alt location-pin" aria-hidden="true"></i>
+                  103 King Street, W6 9JG
+                </p>
+                <a href="contact.html#map-heading" class="btn btn-location-map mt-auto">View on Map</a>
               </div>
-            </div>
+            </article>
           </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="card location-card h-100">
-              <!-- IMAGE: Replace with assets/images/locations/windsor.jpg -->
+          <div class="col-md-6 col-lg-4 d-flex">
+            <article class="card location-card w-100">
               <div class="card-img-wrap img-fallback">
                 <img src="assets/images/locations/windsor.jpg" alt="Brown Rice Windsor" loading="lazy">
               </div>
-              <div class="card-body">
-                <h3 class="h5 card-title text-dark-green">Windsor</h3>
-                <p class="card-text text-muted small">Brown Rice Windsor offers the same delicious flavours and welcoming experience.</p>
+              <div class="card-body d-flex flex-column">
+                <h3 class="location-card-title">Windsor</h3>
+                <p class="location-card-desc">Opposite to the Windsor Castle.</p>
+                <p class="location-address">
+                  <i class="fas fa-map-marker-alt location-pin" aria-hidden="true"></i>
+                  Thai Terrace, 9 Thames Street, Windsor, SL4 1PL
+                </p>
+                <a href="contact.html#map-heading" class="btn btn-location-map mt-auto">View on Map</a>
               </div>
-            </div>
+            </article>
           </div>
         </div>
         <div class="text-center mt-4">
